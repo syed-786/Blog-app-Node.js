@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <%- include('./partials/head') %>
+    <title>Home Page</title>
+  </head>
+  <body>
+    <%- include('./partials/scripts') %>
+    <%- include('./partials/nav') %>
+
+    <!-- Blog Header -->
+    <div class="container mt-4">
+      <div class="card shadow-sm">
+        <img src="<%= blog.coverImageURL %>" 
+             class="card-img-top" 
+             style="height:300px; object-fit:cover;" 
+             alt="Blog cover" />
+        <div class="card-body text-center">
+          <h1 class="card-title mb-3"><%= blog.title %></h1>
+          <p class="card-text text-start"><%= blog.body %></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Author Section -->
+    <div class="container mt-4 d-flex align-items-center">
+      <img src="<%= blog.createdBy.profileImageURL %>" 
+           class="rounded-circle me-2" 
+           width="50" height="50" 
+           alt="Profile Image" />
+      <span class="fw-bold"><%= blog.createdBy.fullName %></span>
+    </div>
+
+    <!-- Comment Form -->
+    <div class="container mt-4">
+      <% if (locals.user) { %>
+        <div class="card p-3 shadow-sm">
+          <form action="/blog/comment/<%= blog._id %>" method="post">
+            <div class="mb-3">
+              <input type="text" 
+                     class="form-control" 
+                     id="content" 
+                     name="content" 
+                     placeholder="Enter your Comment" />
+            </div>
+            <button type="submit" class="btn btn-primary">Add Comment</button>
+          </form>
+        </div>
+      <% } %>
+    </div>
+
+    <!-- Comments Section -->
+    <div class="container mt-4">
+      <h3 class="mb-3">Comments (<%= comments.length %>)</h3>
+      <div class="list-group">
+        <% comments.forEach(comment => { %>
+          <div class="list-group-item d-flex align-items-start">
+            <img src="<%= comment.createdBy.profileImageURL %>" 
+                 class="rounded-circle me-3" 
+                 width="50" height="50" 
+                 alt="Profile Image" />
+            <div>
+              <strong><%= comment.createdBy.fullName %></strong>
+              <p class="mb-1"><%= comment.content %></p>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    </div>
+  </body>
+</html>
